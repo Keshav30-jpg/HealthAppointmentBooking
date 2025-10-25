@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>All Appointments</h4>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-3"><input name="patient" value="{{ q_patient }}" class="form-control" placeholder="Patient name"></div>
+  <div class="col-md-3"><input name="doctor" value="{{ q_doctor }}" class="form-control" placeholder="Doctor name"></div>
+  <div class="col-md-2"><button class="btn btn-outline-primary">Filter</button></div>
+  <div class="col-md-2"><a class="btn btn-secondary" href="{{ url_for('admin_export_csv') }}">Export CSV</a></div>
+</form>
+
+<table class="table table-bordered">
+<thead class="table-primary"><tr><th>ID</th><th>Patient</th><th>Email</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+  <td>{{ r['id'] }}</td><td>{{ r['patient'] }}</td><td>{{ r['email'] }}</td><td>{{ r['doctor_name'] }}</td><td>{{ r['appointment_date'] }}</td><td>{{ r['appointment_time'] }}</td><td>{{ r['status'] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<nav>
+  <ul class="pagination">
+    {% for p in range(1,pages+1) %}
+      <li class="page-item {% if p==page %}active{% endif %}"><a class="page-link" href="{{ url_for('admin_appointments', page=p, patient=q_patient, doctor=q_doctor) }}">{{ p }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endblock %}
+

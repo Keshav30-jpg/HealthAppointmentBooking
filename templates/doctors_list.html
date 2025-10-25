@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Available Doctors</h2>
+    <div class="row">
+        {% for d in docs %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5 class="card-title">{{ d.name }}</h5>
+                <p class="card-text"><strong>Specialty:</strong> {{ d.specialty }}</p>
+                <p class="card-text">{{ d.description }}</p>
+                <p>
+                    {% if d.available %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-danger">Busy</span>
+                    {% endif %}
+                </p>
+                <a href="#" class="btn btn-primary btn-sm">View Profile</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

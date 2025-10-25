@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-center mb-4 text-primary">Book an Appointment</h3>
+        <form method="POST" action="{{ url_for('book_appointment') }}">
+            <div class="mb-3">
+                <label for="doctor_name" class="form-label">Select Doctor</label>
+                <select class="form-select" name="doctor_name" required>
+                    <option value="" disabled selected>-- Choose a Doctor --</option>
+                    {% for doc in doctors %}
+                        <option value="{{ doc.name }}">{{ doc.name }} — {{ doc.specialization }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+```
+        <div class="mb-3">
+            <label for="appointment_date" class="form-label">Appointment Date</label>
+            <input type="date" class="form-control" name="appointment_date" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="symptoms" class="form-label">Symptoms (optional)</label>
+            <textarea class="form-control" name="symptoms" rows="3" placeholder="Describe your symptoms..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Book Appointment</button>
+    </form>
+</div>
+```
+
+</div>
+
+<footer class="text-center mt-4 mb-3">
+    <p style="text-align: right;">© 2025 HealthCare+ • Built with Flask & Bootstrap</p>
+</footer>
+{% endblock %}
+
+
+
+
+
+

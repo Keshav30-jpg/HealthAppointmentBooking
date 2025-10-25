@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<div class="row g-3">
+  <div class="col-md-3"><div class="card p-3"><h6>Patients</h6><h2>{{ total_patients }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Doctors</h6><h2>{{ total_doctors }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Appointments</h6><h2>{{ total_appts }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Today</h6><h2>{{ appts_today }}</h2></div></div>
+</div>
+
+<div class="card mt-4 p-3">
+  <h5>Appointments in last 7 days</h5>
+  <canvas id="apptsChart"></canvas>
+</div>
+
+<script>
+fetch('{{ url_for("admin_analytics_data") }}').then(r=>r.json()).then(j=>{
+  const ctx = document.getElementById('apptsChart').getContext('2d');
+  new Chart(ctx, {type:'bar', data:{labels:j.labels, datasets:[{label:'Appointments', data:j.data, backgroundColor:'rgba(13,110,253,0.7)'}]}});
+});
+</script>
+{% endblock %}
+
+

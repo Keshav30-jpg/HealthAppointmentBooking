@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card p-4 col-md-5 mt-5">
+    <h3 class="text-center mb-3">Create Account</h3>
+    <form method="POST">
+      <div class="mb-3"><input class="form-control" name="name" placeholder="Full Name" required></div>
+      <div class="mb-3"><input type="email" class="form-control" name="email" placeholder="Email" required></div>
+      <div class="mb-3"><input type="password" class="form-control" name="password" placeholder="Password" required></div>
+      <div class="mb-3">
+        <label class="form-label">Role</label>
+        <select name="role" id="roleSelect" class="form-select">
+          <option value="patient" selected>Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+      </div>
+      <div id="doctorFields" style="display:none">
+        <div class="mb-3"><input class="form-control" name="specialization" placeholder="Specialization (e.g., General)" ></div>
+      </div>
+      <button class="btn btn-primary w-100">Register</button>
+    </form>
+    <p class="text-center mt-3">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</div>
+<script>
+document.getElementById('roleSelect').addEventListener('change', function(){
+  document.getElementById('doctorFields').style.display = this.value === 'doctor' ? 'block' : 'none';
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card p-4 col-md-6 mt-4">
+    <h4>Upload Prescription for Appointment #{{ appt['id'] }}</h4>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3"><input type="file" name="prescription" class="form-control" accept=".pdf,.png,.jpg,.jpeg" required></div>
+      <button class="btn btn-primary">Upload</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

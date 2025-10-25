@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>My Appointments</h4>
+<table class="table table-striped">
+<thead class="table-primary"><tr><th>Patient</th><th>Date</th><th>Time</th><th>Prescription</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+  <td>{{ r['patient_name'] }}</td>
+  <td>{{ r['appointment_date'] }}</td>
+  <td>{{ r['appointment_time'] }}</td>
+  <td>
+    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('upload_prescription', appointment_id=r['id']) }}">Upload</a>
+    {% if r['prescription_file'] %}<a class="btn btn-sm btn-success" href="{{ url_for('download_prescription', filename=r['prescription_file']) }}">Download</a>{% endif %}
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% for p in range(1,pages+1) %}
+      <li class="page-item {% if p==page %}active{% endif %}"><a class="page-link" href="{{ url_for('doctor_appointments', page=p) }}">{{ p }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endblock %}

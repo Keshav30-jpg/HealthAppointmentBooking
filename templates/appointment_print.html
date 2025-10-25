@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Appointment Slip</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body>
+<div class="container mt-4"><div class="card p-4">
+  <h3>Appointment Slip</h3>
+  <p><strong>ID:</strong> {{ appt['id'] }}</p>
+  <p><strong>Patient:</strong> {{ appt['patient_name'] }}</p>
+  <p><strong>Doctor:</strong> {{ appt['doctor_user_name'] }}</p>
+  <p><strong>Date:</strong> {{ appt['appointment_date'] }}</p>
+  <p><strong>Time:</strong> {{ appt['appointment_time'] }}</p>
+  <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+</div></div>
+</body></html>
+

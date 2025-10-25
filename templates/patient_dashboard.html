@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-4"><div class="card p-3"><h6>Total Appointments</h6><h2>{{ total_appts }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3"><h6>Upcoming</h6><h2>{{ upcoming }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3"><h6>Doctors Available</h6><h2>{{ doctors_count }}</h2></div></div>
+</div>
+<div class="mt-4">
+  <a class="btn btn-success me-2" href="{{ url_for('book_appointment') }}"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</a>
+  <a class="btn btn-primary" href="{{ url_for('appointments') }}"><i class="fa-solid fa-calendar-days"></i> My Appointments</a>
+</div>
+{% endblock %}
+

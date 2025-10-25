@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container text-center" style="min-height:60vh;">
+  <h1 class="display-5 text-primary mt-5">Welcome to HealthCare+</h1>
+  <p class="lead">Book appointments, get prescriptions, and manage health — all in one place.</p>
+  <div class="mt-4">
+    <a class="btn btn-primary me-2" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('doctors_list') }}">Browse Doctors</a>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
